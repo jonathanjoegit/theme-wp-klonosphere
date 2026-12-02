@@ -24,18 +24,26 @@
 				</svg><span class="screen-reader-text"><?php echo esc_html( $label ); ?></span>
 			</a>
 		<?php endforeach; ?>
-		<a class="spotify-link" href="<?php echo esc_url( $spotify_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Playlist KLONOSPHERE sur Spotify" title="Playlist – lien à définir">
+		<a class="spotify-link" href="<?php echo esc_url( $spotify_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Playlist KLONOSPHERE sur Spotify" title="<?php echo esc_attr( klo_opt( 'spotify_label' ) ); ?>">
 			<svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"></circle><path d="M6.2 9.2c3.9-1.2 8.7-.8 12 1.2M7 12.2c3.2-1 7.2-.6 10 .9M7.8 15c2.6-.7 5.6-.4 7.9.7" fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="round"></path></svg>
-			<span class="screen-reader-text">Playlist – lien à définir</span>
+			<span class="screen-reader-text"><?php echo esc_html( klo_opt( 'spotify_label' ) ); ?></span>
 		</a>
 	</div>
 	<button class="mobile-toggle" id="burger" type="button" aria-label="Ouvrir le menu" aria-controls="navlinks" aria-expanded="false">MENU <span aria-hidden="true">☰</span></button>
 	<nav class="navlinks" id="navlinks" aria-label="Navigation principale">
-		<a href="<?php echo esc_url( $b . '#histoire' ); ?>">À propos</a>
-		<a href="<?php echo esc_url( $b . '#services' ); ?>">Services</a>
-		<a href="<?php echo esc_url( $b . '#actualites' ); ?>">Actualités</a>
-		<a href="<?php echo esc_url( $b . '#partenaires' ); ?>">Réseau</a>
-		<a href="<?php echo esc_url( $b . '#contact' ); ?>">Contact</a>
+		<?php
+		$nav_items = array(
+			array( 'histoire',    'nav_about' ),
+			array( 'services',    'nav_services' ),
+			array( 'actualites',  'nav_news' ),
+			array( 'partenaires', 'nav_network' ),
+			array( 'contact',     'nav_contact' ),
+		);
+		foreach ( $nav_items as $item ) :
+			if ( ! klo_section_on( $item[0] ) || '' === klo_opt( $item[1] ) ) { continue; }
+		?>
+		<a href="<?php echo esc_url( $b . '#' . $item[0] ); ?>"><?php echo esc_html( klo_opt( $item[1] ) ); ?></a>
+		<?php endforeach; ?>
 	</nav>
 </div></header>
 <main id="main">

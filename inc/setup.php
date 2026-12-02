@@ -272,17 +272,9 @@ add_action( 'switch_theme', function () {
     }
 } );
 
-// Autorise l'ouverture du Customizer aux éditeurs uniquement pour les réglages KLONOSPHERE.
-add_filter( 'map_meta_cap', function ( $caps, $cap, $user_id, $args ) {
-    if ( 'customize' === $cap && user_can( $user_id, 'edit_klo_site_content' ) ) {
-        return array( 'edit_klo_site_content' );
-    }
-    return $caps;
-}, 10, 4 );
-
 add_action( 'admin_menu', function () {
 	add_menu_page( 'Guide KLONOSPHERE', 'Guide du site', 'edit_posts', 'klo-guide', 'klo_admin_guide_page', 'dashicons-welcome-learn-more', 4 );
-	add_menu_page( 'Textes du site', 'Textes du site', 'edit_klo_site_content', 'customize.php?autofocus[panel]=klo_texts', '', 'dashicons-edit', 5 );
+	// Le menu « Page d'accueil » est déclaré dans inc/home-admin.php.
 	if ( ! current_user_can( 'manage_options' ) ) {
 		remove_menu_page( 'themes.php' );
 		remove_menu_page( 'tools.php' );
@@ -298,7 +290,7 @@ function klo_admin_guide_page() {
 		array( 'Modifier la page « À propos »', $about_url, 'Mettre à jour la présentation de KLONOSPHERE : textes en gras, titres, listes, liens et images avec l’éditeur WordPress.' ),
 		array( 'Nouvelle actualité', admin_url( 'post-new.php' ), 'Publier une actualité, une sortie, un single, un clip, une tournée ou une campagne. Vous pouvez ajouter une image mise en avant.' ),
 		array( 'Gérer les médias et partenaires', admin_url( 'edit.php?post_type=klo_partenaire' ), 'Ajouter un partenaire, son logo, sa catégorie et son site internet.' ),
-		array( 'Modifier les textes du site', admin_url( 'customize.php?autofocus[panel]=klo_texts' ), 'Modifier les textes de présentation, les introductions et les coordonnées.' ),
+		array( 'Modifier la page d’accueil', admin_url( 'admin.php?page=klo-home' ), 'Tous les textes de la page d’accueil, le logo, les boutons, le formulaire de contact, les liens des réseaux et l’adresse qui reçoit les messages.' ),
 	);
 	echo '<div class="wrap"><h1>Bienvenue dans l’administration de KLONOSPHERE</h1><p>Les modifications se font ici, sans toucher au code du site.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1100px">';
 	foreach ( $links as $link ) {

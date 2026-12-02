@@ -37,10 +37,10 @@ function klo_news_card( $post, $i = 0 ) {
 		<time datetime="<?php echo esc_attr( get_the_date( 'c', $id ) ); ?>"><?php echo esc_html( $line ); ?></time>
 		<h3><?php echo esc_html( get_the_title( $id ) ); ?></h3>
 		<p><?php echo esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) ); ?></p>
-		<details class="news-details"><summary>Lire l'article complet <span aria-hidden="true">↗</span></summary>
+		<details class="news-details"><summary><?php echo esc_html( klo_opt( 'news_read' ) ); ?> <span aria-hidden="true">↗</span></summary>
 			<div class="article-content"><?php echo apply_filters( 'the_content', $post->post_content ); // phpcs:ignore ?></div>
 		</details>
-		<a class="news-more" href="<?php echo esc_url( get_permalink( $id ) ); ?>">Page dédiée ↗</a>
+		<a class="news-more" href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php echo esc_html( klo_opt( 'news_page' ) ); ?></a>
 	</article>
 	<?php
 }

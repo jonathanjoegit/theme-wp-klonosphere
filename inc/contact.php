@@ -1,16 +1,14 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Types de besoin autorisés (même liste que le formulaire). */
+/** Types de besoin autorisés (même liste que le formulaire, modifiable dans « Page d'accueil »). */
 function klo_contact_types() {
-	return array(
-		'Promotion / relations presse',
-		'Stratégie / accompagnement',
-		'Publicités digitales',
-		'Conseil en visio',
-		'Démarchage / réseau',
-		'Autre demande',
-	);
+	$types = klo_lines( klo_opt( 'form_types' ) );
+	if ( empty( $types ) ) {
+		$d     = klo_defaults();
+		$types = klo_lines( $d['form_types'] );
+	}
+	return $types;
 }
 
 add_action( 'wp_ajax_nopriv_klo_contact', 'klo_contact_handler' );
@@ -38,7 +36,10 @@ function klo_contact_post_field( $key, $limit, $textarea = false ) {
 }
 
 function klo_contact_handler() {
-    $ok_msg = 'Merci, votre message a bien été envoyé. Nous vous répondons dès que possible.';
+    $ok_msg = klo_opt( 'form_ok' );
+    if ( '' === $ok_msg ) {
+        $ok_msg = 'Merci, votre message a bien été envoyé.';
+    }
 
     // L'endpoint accepte uniquement des POST de taille raisonnable.
     $method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '';
@@ -85,7 +86,8 @@ function klo_contact_handler() {
         wp_send_json_error( array( 'message' => 'Merci de remplir le nom du projet, un e-mail valide et votre message.' ), 400 );
     }
     if ( ! in_array( $type, klo_contact_types(), true ) ) {
-        $type = 'Autre demande';
+        $all_types = klo_contact_types();
+        $type      = (string) end( $all_types ); // Dernier choix de la liste = choix par défaut.
     }
     if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
         $date = '';
